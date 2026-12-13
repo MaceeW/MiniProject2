@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oceanus Music Network — Liner Notes &amp; Influence Explorer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="dossier-wrapper">
+
+  <header class="masthead">
+    <div class="masthead-hero">
+      <div class="masthead-brand">
+        <div class="vinyl-emblem" aria-hidden="true" title="Oceanus Records">
+          <svg viewBox="0 0 64 64" class="vinyl-disc-svg">
+            <circle cx="32" cy="32" r="30" fill="#171421" stroke="#d97706" stroke-width="1.5"/>
+            <circle cx="32" cy="32" r="24" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="0.9"/>
+            <circle cx="32" cy="32" r="18" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="0.9" stroke-dasharray="4 3"/>
+            <circle cx="32" cy="32" r="11" fill="#d97706"/>
+            <circle cx="32" cy="32" r="3.4" fill="#171421"/>
+          </svg>
+        </div>
+        <div class="masthead-title-block">
+          <h1>Oceanus Music Network</h1>
+          <p class="masthead-subtitle">Tracing collaborations, stylistic lineage, and the rise of Sailor Shift across the Oceanus soundscape</p>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="ledger-tabs" role="tablist" aria-label="Investigation Tabs">
+        <button role="tab" id="tab-timeline" class="tab-link active" aria-selected="true" aria-controls="panel-timeline">
+          <span>Timeline &amp; Diffusion</span>
+        </button>
+        <button role="tab" id="tab-network" class="tab-link" aria-selected="false" aria-controls="panel-network">
+          <span>Artist Network</span>
+        </button>
+        <button role="tab" id="tab-compare" class="tab-link" aria-selected="false" aria-controls="panel-compare">
+          <span>Career Comparison</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Top Artist Selector & Quick Figures Bar -->
+    <section class="investigation-indexer" aria-label="Artist selection">
+      <div class="indexer-row">
+        <div class="artist-search-wrapper" role="combobox" aria-haspopup="listbox" aria-expanded="false" id="topArtistCombobox">
+          <label for="topArtistInput" class="field-label">Inspect artist (center)</label>
+          <div class="search-input-box">
+            <svg class="search-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.8 12.8L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <input id="topArtistInput" type="search" autocomplete="off" placeholder="Search artist or band (e.g. Sailor Shift, Chao Tan, Maya Jensen)..." aria-autocomplete="list" aria-controls="topArtistResults">
+            <button type="button" id="clearTopArtist" class="clear-search-btn" aria-label="Reset to Sailor Shift" title="Reset to Sailor Shift">Reset</button>
+          </div>
+          <ul id="topArtistResults" class="autocomplete-dropdown" role="listbox" hidden></ul>
+        </div>
+
+        <div class="preset-chips" role="group" aria-label="Key Investigation Figures">
+          <span class="chips-label">Featured artists:</span>
+          <button type="button" class="preset-chip active" data-id="17255" title="Lead Subject: Sailor Shift">
+            <span class="chip-name">Sailor Shift</span>
+            <span class="chip-role">· Subject</span>
+          </button>
+          <button type="button" class="preset-chip" data-id="1843" title="Industry Titan: Chao Tan (598+ influenced successors)">
+            <span class="chip-name">Chao Tan</span>
+            <span class="chip-role">· 598+ reach</span>
+          </button>
+          <button type="button" class="preset-chip" data-id="17256" title="Primary Collaborator: Maya Jensen">
+            <span class="chip-name">Maya Jensen</span>
+            <span class="chip-role">· Partner</span>
+          </button>
+          <button type="button" class="preset-chip" data-id="17260" title="Core Band: Ivy Echos">
+            <span class="chip-name">Ivy Echos</span>
+            <span class="chip-role">· Band</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <!-- Main Viewports -->
+  <main class="ledger-workspace">
+
+    <!-- ==================== TAB 1: INFLUENCE LINKS BY YEAR & DIFFUSION ==================== -->
+    <div id="panel-timeline" class="tab-view active" role="tabpanel" aria-labelledby="tab-timeline">
+      <div class="view-stack">
+
+        <!-- Macro Timeline View: Oceanus Folk Diffusion -->
+        <section class="ledger-card" id="overview" aria-labelledby="h-overview">
+          <div class="section-header">
+            <div>
+              <h2 id="h-overview">Influence Links by Year (2010–2040)</h2>
+              <p class="section-note">
+                Dual-axis score tracking total stylistic influence links (bars) and diffusion intensity per 100 works (line). Drag horizontally across the chart to brush an active time window across every view.
+              </p>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <div class="control-group">
+              <label for="srcGenre">Origin genre:</label>
+              <select id="srcGenre">
+                <option value="all">All Genres</option>
+                <option value="of">Oceanus Folk</option>
+                <option value="other">Other Genres</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label class="checkbox-label"><input type="checkbox" id="markRel" checked> Mark Sailor Shift timeline (2024 debut, 2028 breakout)</label>
+            </div>
+
+            <div class="control-group quick-presets" aria-label="Year range presets">
+              <span class="preset-label">Era:</span>
+              <button type="button" class="btn-preset active" data-range="all">All (2010–2040)</button>
+              <button type="button" class="btn-preset" data-range="2010-2023">Pre-Oceanus (2010–2023)</button>
+              <button type="button" class="btn-preset" data-range="2024-2027">Debut (2024–2027)</button>
+              <button type="button" class="btn-preset" data-range="2028-2035">Breakout (2028–2035)</button>
+            </div>
+
+            <div class="control-group date-bounds">
+              <label for="yFrom">From:</label>
+              <select id="yFrom"></select>
+              <label for="yTo">To:</label>
+              <select id="yTo"></select>
+              <button type="button" id="clearRange" class="btn-subtle">Reset</button>
+            </div>
+
+            <span id="rangeText" class="readout-tag" aria-live="polite">All years displayed (2010–2040)</span>
+          </div>
+
+          <div class="brush-instruction">
+            <span><b>Interactive brush:</b> Click and drag horizontally across the bars below to filter the active year window for both the Genre Diffusion panel and the Artist Network.</span>
+          </div>
+
+          <div class="overview-stage">
+            <div class="overview-chart-col">
+              <div class="chart-canvas">
+                <svg id="yearChart" viewBox="0 0 800 310" role="img" aria-label="Influence links by year chart"></svg>
+              </div>
+              <div class="ledger-legend">
+                <span class="legend-item"><i class="key-box bar-primary"></i>Influence Links (Count)</span>
+                <span class="legend-item"><i class="key-rule line-primary"></i>Rate per 100 Works</span>
+                <span class="legend-item" id="markLegend"><i class="key-dash mark-line"></i>Sailor Shift Active Works</span>
+              </div>
+            </div>
+
+            <!-- Vinyl Pressing Sleeve Summary (replaces generic 4-card top strip) -->
+            <aside class="sleeve-notes-panel" id="kpiStrip" aria-label="Window summary liner notes">
+              <div class="sleeve-header">
+                <span class="sleeve-title">Pressing &amp; window notes</span>
+                <span class="sleeve-side" id="sleeveWindowTag">2010–2040</span>
+              </div>
+
+              <div class="vinyl-gauge-wrap">
+                <svg id="ofShareGauge" viewBox="0 0 120 120" class="vinyl-gauge-svg" role="img" aria-label="Oceanus Folk share of influence links"></svg>
+                <div class="vinyl-gauge-caption">
+                  <span class="sleeve-metric-name">Oceanus Folk share</span>
+                  <strong class="vinyl-gauge-pct" id="kpiOfShare">—</strong>
+                  <span class="sleeve-metric-sub" id="kpiOfShareSub">Of source influence links</span>
+                </div>
+              </div>
+
+              <dl class="tracklist-specs">
+                <div class="track-spec-row">
+                  <dt>
+                    <span class="track-num">1</span>
+                    <span class="track-label">Works in window</span>
+                    <span class="track-sub" id="kpiWorksSub">Songs &amp; albums</span>
+                  </dt>
+                  <dd class="track-val" id="kpiWorks">—</dd>
+                </div>
+                <div class="track-spec-row">
+                  <dt>
+                    <span class="track-num">2</span>
+                    <span class="track-label">Influence links</span>
+                    <span class="track-sub" id="kpiLinksSub">Filtered connections</span>
+                  </dt>
+                  <dd class="track-val" id="kpiLinks">—</dd>
+                </div>
+                <div class="track-spec-row">
+                  <dt>
+                    <span class="track-num">3</span>
+                    <span class="track-label">Peak diffusion year</span>
+                    <span class="track-sub" id="kpiPeakSub">Highest rate per 100 works</span>
+                  </dt>
+                  <dd class="track-val" id="kpiPeak">—</dd>
+                </div>
+              </dl>
+            </aside>
+          </div>
+        </section>
+
+        <!-- Cross-Genre Influence Diffusion Section -->
+        <section class="ledger-card" id="genreDiffusion" aria-labelledby="h-genre-diff">
+          <div class="section-header-split">
+            <div>
+              <h2 id="h-genre-diff">Cross-Genre Influence from Oceanus Folk</h2>
+              <p class="section-note">
+                How Oceanus Folk permeated neighboring genres. Click any genre bar to filter the top influenced musicians list on the right, or click a musician to inspect their network.
+              </p>
+            </div>
+            <span id="genreWindowBadge" class="panel-badge">Window: 2010–2040</span>
+          </div>
+
+          <div class="two-panel-grid">
+            <div class="panel-box">
+              <div class="panel-header-sub">
+                <h3 class="box-title">Genres Most Influenced by Oceanus Folk</h3>
+                <button type="button" id="clearGenreFilter" class="btn-subtle-sm" hidden>Clear genre filter</button>
+              </div>
+              <div class="chart-svg-wrap">
+                <svg id="genreChart" viewBox="0 0 530 330" role="img" aria-label="Horizontal bar chart of genres influenced by Oceanus Folk"></svg>
+              </div>
+              <div class="ledger-legend">
+                <span class="legend-item">Bar length: total influence links</span>
+                <span class="legend-item">Labels: links &amp; (rate per 100 genre works) · Click bar to filter</span>
+              </div>
+            </div>
+
+            <div class="panel-box">
+              <div class="panel-header-sub">
+                <h3 class="box-title" id="topInfluencedTitle">Top Musicians Influenced by Oceanus Folk</h3>
+              </div>
+              <div id="topInfluencedList" class="rankings-ledger" role="list">
+                <!-- Dynamically populated -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- ==================== TAB 2: ARTIST NETWORK & DETAILS ==================== -->
+    <div id="panel-network" class="tab-view" role="tabpanel" aria-labelledby="tab-network" hidden>
+      <div class="network-details-grid">
+
+        <!-- Card 1: Artist Network Explorer -->
+        <section class="ledger-card" id="detail" aria-labelledby="h-detail">
+          <div class="section-header-split">
+            <div>
+              <h2 id="h-detail">Artist Network Explorer</h2>
+              <p class="section-note">Ego network centered on the selected musician. Click a node to inspect shared tracks; double-click any node to center the graph on them.</p>
+            </div>
+          </div>
+
+          <div class="relationship-segmented-bar" role="group" aria-label="Network Relationship Perspective">
+            <div class="segmented-control" role="tablist">
+              <button type="button" role="tab" id="mode-btn-collab" class="segmented-btn active" data-mode="collab" aria-selected="true" title="View co-credited collaborators">
+                <span class="seg-label">Collaborators</span>
+                <span class="seg-sub">Co-credited Partners</span>
+              </button>
+              <button type="button" role="tab" id="mode-btn-by" class="segmented-btn" data-mode="by" aria-selected="false" title="View artists who influenced the center artist">
+                <span class="seg-label">Influenced By</span>
+                <span class="seg-sub">Predecessors (Inward)</span>
+              </button>
+              <button type="button" role="tab" id="mode-btn-out" class="segmented-btn" data-mode="out" aria-selected="false" title="View artists whom the center artist influenced">
+                <span class="seg-label">Influenced</span>
+                <span class="seg-sub">Successors (Outward)</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="modeExplainer" class="mode-explainer" aria-live="polite">
+            <span class="mode-desc" id="modeDesc">Showing co-credited artists on shared songs and albums. Line thickness encodes collaboration frequency.</span>
+          </div>
+
+          <fieldset class="network-controls">
+            <legend class="controls-legend">Studio mixer &amp; network filters</legend>
+
+            <div class="filter-controls">
+              <div class="filter-item">
+                <label for="genreSel">Target Genre:</label>
+                <select id="genreSel">
+                  <option value="all">All Genres</option>
+                  <option value="of">Oceanus Folk</option>
+                  <option value="other">Other Genres</option>
+                </select>
+              </div>
+
+              <div class="filter-item" id="typeSelWrapper">
+                <label for="typeSel">Link Mechanism:</label>
+                <select id="typeSel">
+                  <option value="all">All connection types</option>
+                  <option value="S">In style of</option>
+                  <option value="I">Interpolates</option>
+                  <option value="C">Cover</option>
+                  <option value="L">Lyrical reference</option>
+                  <option value="D">Samples directly</option>
+                </select>
+              </div>
+
+              <div class="filter-item net-year-box">
+                <label for="netYearFrom">Time Horizon:</label>
+                <select id="netYearFrom"></select>
+                <span>–</span>
+                <select id="netYearTo"></select>
+                <button type="button" id="netResetYear" class="btn-subtle-sm" title="Reset year filter">All</button>
+              </div>
+
+              <div class="filter-item filter-cap">
+                <label for="cap">Max Nodes:</label>
+                <select id="cap">
+                  <option>20</option>
+                  <option selected>40</option>
+                  <option>60</option>
+                  <option>100</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <p id="status" class="readout-tag" aria-live="polite"></p>
+
+          <div class="graph-frame">
+            <div class="graph-toolbar" role="group" aria-label="Network zoom controls">
+              <button type="button" id="zoomIn" class="zoom-btn" title="Zoom in" aria-label="Zoom in">+</button>
+              <button type="button" id="zoomOut" class="zoom-btn" title="Zoom out" aria-label="Zoom out">&minus;</button>
+              <button type="button" id="zoomReset" class="zoom-btn zoom-btn-text" title="Reset view and layout">Reset View</button>
+            </div>
+            <svg id="net" viewBox="0 0 680 500" role="img" aria-label="Ego network graph of the selected artist"></svg>
+          </div>
+
+          <div class="network-meta-row">
+            <div class="ledger-legend">
+              <span class="legend-item"><i class="node-dot dot-center"></i>Center Artist</span>
+              <span class="legend-item"><i class="node-dot dot-of"></i>Oceanus Folk</span>
+              <span class="legend-item"><i class="node-dot dot-other"></i>Other Genre</span>
+              <span class="legend-item"><i class="node-dot dot-none"></i>No Works Listed</span>
+            </div>
+
+            <div class="edge-weight-legend" aria-label="Connection weight and direction scale">
+              <span class="ew-label">Link Weight:</span>
+              <span class="ew-sample sample-thin"><i class="ew-line line-thin"></i> 1 link</span>
+              <span class="ew-sample sample-med"><i class="ew-line line-med"></i> 2–4</span>
+              <span class="ew-sample sample-thick"><i class="ew-line line-thick"></i> 5+ links</span>
+              <span class="ew-sample sample-arrow" id="ewArrowSample"><i class="ew-arrow"></i> Direction</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Card 2: Artist & Connection Details -->
+        <aside class="ledger-card" id="info" aria-labelledby="h-info">
+          <div class="section-header">
+            <h2 id="h-info">Artist Liner Notes</h2>
+          </div>
+
+          <div id="infoBody" class="dossier-body">
+            <p class="section-note">Select an artist in the network.</p>
+          </div>
+
+          <div class="strip-container">
+            <h3 id="stripTitle" class="strip-header">Selected Artist Timeline</h3>
+            <svg id="stripChart" viewBox="0 0 460 155" role="img" aria-label="Selected artist release and influence timeline"></svg>
+            <div class="ledger-legend">
+              <span class="legend-item"><i class="key-box bar-secondary"></i>Works Released</span>
+              <span class="legend-item"><i class="key-rule line-primary"></i>Influence Links</span>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: CAREER COMPARISON ==================== -->
+    <div id="panel-compare" class="tab-view" role="tabpanel" aria-labelledby="tab-compare" hidden>
+      <section class="ledger-card" id="careerComparison" aria-labelledby="h-compare">
+        <div class="section-header-split">
+          <div>
+            <h2 id="h-compare">Artist Career Comparison</h2>
+            <p class="section-note">
+              Contrast the rising profile of <b>Sailor Shift</b> (2024 debut &amp; 2028 breakout) against industry giant <b>Chao Tan</b> (598+ downstream influence reach) and core collaborator <b>Maya Jensen</b>, or search any three artists.
+            </p>
+          </div>
+          <div class="compare-actions">
+            <button type="button" id="compareScaleToggle" class="btn-subtle" aria-pressed="true" title="Toggle between shared Y-axis scale across cards and individual scales">
+              Scale: Shared axis
+            </button>
+            <button type="button" id="resetCanonicalTrio" class="btn-primary-action">
+              Load: Sailor Shift vs. Chao Tan vs. Maya Jensen
+            </button>
+          </div>
+        </div>
+
+        <div class="comparison-controls" aria-label="Choose artists to compare">
+          <div class="comparison-select-field">
+            <label for="compareArtist1">Artist 1</label>
+            <div class="comparison-search-unit">
+              <input id="compareArtist1" class="comparison-search" type="search" autocomplete="off" placeholder="Search any artist" role="combobox" aria-expanded="false" aria-controls="compareResults1">
+              <ul id="compareResults1" class="comparison-results" role="listbox" hidden></ul>
+            </div>
+          </div>
+          <div class="comparison-select-field">
+            <label for="compareArtist2">Artist 2</label>
+            <div class="comparison-search-unit">
+              <input id="compareArtist2" class="comparison-search" type="search" autocomplete="off" placeholder="Search any artist" role="combobox" aria-expanded="false" aria-controls="compareResults2">
+              <ul id="compareResults2" class="comparison-results" role="listbox" hidden></ul>
+            </div>
+          </div>
+          <div class="comparison-select-field">
+            <label for="compareArtist3">Artist 3</label>
+            <div class="comparison-search-unit">
+              <input id="compareArtist3" class="comparison-search" type="search" autocomplete="off" placeholder="Search any artist" role="combobox" aria-expanded="false" aria-controls="compareResults3">
+              <ul id="compareResults3" class="comparison-results" role="listbox" hidden></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="scale-explainer" id="scaleExplainer" aria-live="polite">
+          <b>Y-axis scale — Shared axis:</b> All three artist sparklines use the same vertical axis range (set by the highest peak among the three). This lets you compare true volume and reach fairly; switch to <em>Individual axis</em> to zoom each chart to its own peak and inspect quieter careers in detail.
+        </div>
+
+        <div class="comparison-row" id="comparisonGrid">
+          <!-- Dynamically populated -->
+        </div>
+
+        <!-- Combined Trajectory Overlay Chart -->
+        <div class="compare-overlay-box">
+          <div class="panel-header-sub">
+            <h3 class="box-title">Head-to-Head Yearly Influence Trajectory (2010–2040)</h3>
+            <div id="compareOverlayLegend" class="ledger-legend" style="margin-top:0"></div>
+          </div>
+          <div class="chart-canvas">
+            <svg id="compareOverlayChart" viewBox="0 0 820 220" role="img" aria-label="Combined influence trajectory comparison chart"></svg>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+</div>
+
+<script src="lib/d3.v7.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
