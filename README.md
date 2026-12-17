@@ -45,8 +45,3 @@ The portfolio summarizes the dataset as **3,644 works and 6,546 links**.
 - JavaScript
 - D3.js v7
 - SVG
-
-
-## Author
-
-Macee Weisenburger
